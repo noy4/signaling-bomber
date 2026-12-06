@@ -1,16 +1,212 @@
 ---
+import Counter from '../components/Counter'
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Counters | Signaling Bomber</title>
+  </head>
+  <body>
+    <main class="page">
+      <header class="head">
+        <p class="eyebrow">SIGNALING BOMBER</p>
+        <h1>同じカウンターを、3つのフレームワークで。</h1>
+        <p class="lead">
+          状態・派生・変更を1つのモデルに閉じ、ホストだけを差し替える。まずは
+          React から。
+        </p>
+      </header>
+
+      <section class="counter-card">
+        <div class="card-head">
+          <h2>React</h2>
+          <span class="meta">@preact/signals-react</span>
+        </div>
+        <Counter client:load />
+        <p class="note">
+          ＋1
+          で、数値と倍の値が同時に更新されます。タブのタイトルもカウントに追従します。
+        </p>
+      </section>
+
+      <p class="foot">Vue・Svelte はこのページに追加していきます。</p>
+    </main>
+  </body>
 </html>
+
+<style is:global>
+  :root {
+    color-scheme: light dark;
+    --bg: #f4f7f8;
+    --ink: #0f2029;
+    --muted: #56707d;
+    --line: rgba(16, 50, 70, 0.14);
+    --card: #ffffff;
+    --accent: #0a6b7b;
+    --accent-ink: #ffffff;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #04090f;
+      --ink: #eef6fa;
+      --muted: #9db4c0;
+      --line: rgba(160, 200, 220, 0.16);
+      --card: #0a1824;
+      --accent: #7fe0ec;
+      --accent-ink: #04353d;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font:
+      15px/1.7 'Inter',
+      'Hiragino Sans',
+      system-ui,
+      -apple-system,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 72px 24px 96px;
+  }
+
+  .eyebrow {
+    margin: 0 0 10px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    color: var(--accent);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(26px, 4.4vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  .lead {
+    margin: 14px 0 0;
+    max-width: 54ch;
+    color: var(--muted);
+  }
+
+  .counter-card {
+    margin-top: 40px;
+    padding: 22px 24px 20px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--card);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .card-head h2 {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  .meta {
+    font:
+      500 11.5px/1.4 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    color: var(--muted);
+  }
+
+  .counter {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+
+  .counter__value {
+    font-size: 56px;
+    font-weight: 650;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .counter__doubled {
+    margin: 0;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .counter__doubled strong {
+    color: var(--ink);
+    font-weight: 650;
+  }
+
+  .counter__btn {
+    margin-left: auto;
+    appearance: none;
+    border: 0;
+    border-radius: 999px;
+    padding: 11px 22px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .counter__btn:active {
+    transform: translateY(1px);
+  }
+
+  .note {
+    margin: 18px 0 0;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+
+  .foot {
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+
+  @media (max-width: 560px) {
+    .page {
+      padding: 48px 16px 72px;
+    }
+
+    .counter__value {
+      font-size: 48px;
+    }
+
+    .counter__btn {
+      margin-left: 0;
+    }
+  }
+</style>
