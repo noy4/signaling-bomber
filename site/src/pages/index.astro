@@ -11,6 +11,9 @@ import IconGithub from '~icons/simple-icons/github'
 import IconBomb from '../assets/logos/bomber.svg'
 
 const base = import.meta.env.BASE_URL
+const canonical = new URL(base, Astro.site)
+const ogImage = new URL(`${base}og.png`, Astro.site)
+const description = 'The same model pattern, across different frameworks.'
 const codeThemes = { light: 'github-light', dark: 'github-dark' } as const
 
 const reactModel = `import { computed, effect, signal } from '@preact/signals-react'
@@ -182,6 +185,14 @@ export function effect(fn: () => void) {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <title>Counters | Signaling Bomber</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Signaling Bomber Contract" />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={ogImage.href} />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <header class="site-head">
