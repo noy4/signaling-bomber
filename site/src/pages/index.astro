@@ -5,6 +5,7 @@ import VueCounter from '../components/vue/Counter.vue'
 import SvelteCounter from '../components/svelte/Counter.svelte'
 import IconReact from '~icons/logos/react'
 import IconVue from '~icons/logos/vue'
+import IconPreact from '~icons/logos/preact'
 import IconSvelte from '~icons/logos/svelte-icon'
 import IconGithub from '~icons/simple-icons/github'
 
@@ -300,6 +301,26 @@ export function effect(fn: () => void) {
           />
         </section>
       </div>
+
+      <section class="related">
+        <h2 class="related__title">Related</h2>
+        <ul class="related__list">
+          <li>
+            <span class="related__label">
+              <IconPreact class="related__icon" aria-hidden="true" />
+              <a href="https://github.com/preactjs/signals/blob/main/packages/react/README.md" target="_blank" rel="noreferrer">Preact &gt; Signals for React</a>
+            </span>
+            <span class="related__url"><a href="https://github.com/preactjs/signals/blob/main/packages/react/README.md" target="_blank" rel="noreferrer">github.com/preactjs/signals/blob/main/packages/react/README.md</a></span>
+          </li>
+          <li>
+            <span class="related__label">
+              <IconSvelte class="related__icon" aria-hidden="true" />
+              <a href="https://svelte.dev/docs/svelte/stores#Store-contract" target="_blank" rel="noreferrer">Svelte &gt; Store contract</a>
+            </span>
+            <span class="related__url"><a href="https://svelte.dev/docs/svelte/stores#Store-contract" target="_blank" rel="noreferrer">svelte.dev/docs/svelte/stores#Store-contract</a></span>
+          </li>
+        </ul>
+      </section>
     </main>
 
     <footer class="site-foot">
@@ -625,6 +646,71 @@ export function effect(fn: () => void) {
   .card .astro-code code {
     font: inherit;
     color: inherit;
+  }
+
+  .related {
+    margin-top: 48px;
+  }
+
+  .related__title {
+    margin: 0 0 14px;
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+
+  .related__list {
+    margin: 0;
+    padding-left: 20px;
+    display: grid;
+    gap: 7px;
+    font-size: 13px;
+  }
+
+  .related__list li::marker {
+    color: var(--dim);
+  }
+
+  .related__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .related__icon {
+    flex: none;
+    width: auto;
+    height: 14px;
+  }
+
+  .related__list a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .related__list a:hover {
+    text-decoration: underline;
+  }
+
+  .related__list span {
+    color: var(--muted);
+  }
+
+  .related__url {
+    display: block;
+    margin-top: 2px;
+    font: 500 10.5px/1.5 var(--mono);
+    overflow-wrap: anywhere;
+  }
+
+  .related__url a {
+    color: var(--dim);
+    text-decoration: none;
+  }
+
+  .related__url a:hover {
+    color: var(--accent);
+    text-decoration: underline;
   }
 
   @media (max-width: 1080px) {
