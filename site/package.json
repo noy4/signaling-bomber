@@ -27,6 +27,7 @@
   "devDependencies": {
     "@babel/core": "^8.1.5",
     "@iconify-json/logos": "^1.2.21",
+    "@iconify-json/simple-icons": "^1.2.105",
     "@preact/signals-react-transform": "^0.8.3",
     "@rolldown/plugin-babel": "^0.3.2",
     "typescript": "^6.0.3",

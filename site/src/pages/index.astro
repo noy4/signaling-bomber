@@ -6,53 +6,173 @@ import SvelteCounter from '../components/svelte/Counter.svelte'
 import IconReact from '~icons/logos/react'
 import IconVue from '~icons/logos/vue'
 import IconSvelte from '~icons/logos/svelte-icon'
+import IconGithub from '~icons/simple-icons/github'
 
 const codeThemes = { light: 'github-light', dark: 'github-dark' } as const
 
-const reactModel = [
-  'class CounterModel {',
-  '  count = signal(0)',
-  '  doubled = computed(() => this.count.value * 2)',
-  '  increment = () => { this.count.value++ }',
-  '',
-  '  subscribe() {',
-  '    return effect(() => {',
-  "      console.log('Count:', this.count.value)",
-  '    })',
-  '  }',
-  '}'
-].join('\n')
+const reactModel = `import { computed, effect, signal } from '@preact/signals-react'
 
-const vueModel = [
-  'class CounterModel {',
-  '  count = ref(0)',
-  '  doubled = computed(() => this.count.value * 2)',
-  '  increment = () => { this.count.value++ }',
-  '',
-  '  subscribe() {',
-  '    return watchEffect(() => {',
-  "      console.log('Count:', this.count.value)",
-  '    })',
-  '  }',
-  '}'
-].join('\n')
+export class CounterModel {
+  count = signal(0)
+  doubled = computed(() => this.count.value * 2)
+  increment = () => { this.count.value++ }
 
-const svelteModel = [
-  'class CounterModel {',
-  '  count = signal(0)',
-  '  doubled = computed(() => this.count.value * 2)',
-  '  increment = () => { this.count.value++ }',
-  '',
-  '  subscribe() {',
-  '    return effect(() => {',
-  "      console.log('Count:', this.count.value)",
-  '    })',
-  '  }',
-  '}'
-].join('\n')
+  subscribe() {
+    return effect(() => {
+      console.log('Count:', this.count.value)
+    })
+  }
+}`
+
+const vueModel = `import { computed, ref, watchEffect } from 'vue'
+
+export class CounterModel {
+  count = ref(0)
+  doubled = computed(() => this.count.value * 2)
+  increment = () => { this.count.value++ }
+
+  subscribe() {
+    return watchEffect(() => {
+      console.log('Count:', this.count.value)
+    })
+  }
+}`
+
+const svelteModel = `import { computed, effect, signal } from './signals.svelte'
+
+export class CounterModel {
+  count = signal(0)
+  doubled = computed(() => this.count.value * 2)
+  increment = () => { this.count.value++ }
+
+  subscribe() {
+    return effect(() => {
+      console.log('Count:', this.count.value)
+    })
+  }
+}`
+
+const reactComponent = `import { CounterModel } from './counter-model'
+import { useModel } from './use-model'
+
+export default function Counter() {
+  const model = useModel(() => new CounterModel())
+
+  return (
+    <div>
+      <output>
+        {model.count.value} × 2 = {model.doubled.value}
+      </output>
+      <button onClick={model.increment}>+1</button>
+    </div>
+  )
+}`
+
+const reactUseModel = `import { useEffect, useState } from 'react'
+
+export interface Subscribable {
+  subscribe(): (() => void) | void
+}
+
+export function useModel<T extends object>(create: () => T): T {
+  const [model] = useState(create)
+  useEffect(() => {
+    const dispose = (model as Partial<Subscribable>).subscribe?.()
+    return typeof dispose === 'function' ? dispose : undefined
+  }, [model])
+  return model
+}`
+
+const reactViteConfig = `import babel from '@rolldown/plugin-babel'
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  plugins: [reactSignals()]
+})
+
+function reactSignals() {
+  return babel({
+    plugins: ['module:@preact/signals-react-transform']
+  })
+}`
+
+const vueComponent = `<script setup lang="ts">
+import { CounterModel } from './counter-model'
+import { useModel } from './use-model'
+
+const model = useModel(() => new CounterModel())
+</script>
+
+<template>
+  <div>
+    <output>
+      {{ model.count.value }} × 2 = {{ model.doubled.value }}
+    </output>
+    <button @click="model.increment">+1</button>
+  </div>
+</template>`
+
+const vueUseModel = `import { onMounted, onUnmounted } from 'vue'
+
+export interface Subscribable {
+  subscribe(): (() => void) | void
+}
+
+export function useModel<T extends object>(create: () => T): T {
+  const model = create()
+  let dispose: (() => void) | void
+
+  onMounted(() => {
+    const stop = (model as Partial<Subscribable>).subscribe?.()
+    dispose = typeof stop === 'function' ? stop : undefined
+  })
+
+  onUnmounted(() => {
+    if (typeof dispose === 'function') dispose()
+  })
+
+  return model
+}`
+
+const svelteComponent = `<script lang="ts">
+  import { onMount } from 'svelte'
+  import { CounterModel } from './counter-model'
+
+  const model = new CounterModel()
+
+  onMount(() => model.subscribe())
+</script>
+
+<div>
+  <output>
+    {model.count.value} × 2 = {model.doubled.value}
+  </output>
+  <button onclick={model.increment}>+1</button>
+</div>`
+
+const svelteSignals = `class Signal<T> {
+  #s: T
+  constructor(v: T) { this.#s = $state(v) }
+  get value(): T { return this.#s }
+  set value(v: T) { this.#s = v }
+}
+
+class Computed<T> {
+  #d: T
+  constructor(fn: () => T) { this.#d = $derived(fn()) }
+  get value(): T { return this.#d }
+}
+
+export function signal<T>(v: T) { return new Signal<T>(v) }
+export function computed<T>(fn: () => T) { return new Computed<T>(fn) }
+
+export function effect(fn: () => void) {
+  return $effect.root(() => { $effect(fn) })
+}`
 ---
 
-<html lang="ja">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -62,12 +182,23 @@ const svelteModel = [
     <title>Counters | Signaling Bomber</title>
   </head>
   <body>
+    <header class="site-head">
+      <div class="site-head__inner">
+        <a class="brand" href="/">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__name">Signaling Bomber</span>
+        </a>
+        <a class="icon-link" href="#" aria-label="GitHub">
+          <IconGithub />
+        </a>
+      </div>
+    </header>
+
     <main class="wrap">
       <header class="hero">
-        <p class="eyebrow">SIGNALING BOMBER</p>
-        <h1>同じカウンターを、<br />3つのフレームワークで。</h1>
+        <h1>Signaling Bomber <span class="line">Contract</span></h1>
         <p class="lead">
-          状態・派生・変更を1つのモデルに閉じ、ホストだけを差し替える。左から React・Vue・Svelte、同じ形のモデルで動かしています。
+          The same model pattern, across different frameworks.
         </p>
       </header>
 
@@ -82,6 +213,27 @@ const svelteModel = [
           <p class="code-label">counter-model.ts</p>
           <Code
             code={reactModel}
+            lang="ts"
+            themes={codeThemes}
+            defaultColor={false}
+          />
+          <p class="code-label">Counter.tsx</p>
+          <Code
+            code={reactComponent}
+            lang="tsx"
+            themes={codeThemes}
+            defaultColor={false}
+          />
+          <p class="code-label">use-model.ts</p>
+          <Code
+            code={reactUseModel}
+            lang="ts"
+            themes={codeThemes}
+            defaultColor={false}
+          />
+          <p class="code-label">vite.config.ts</p>
+          <Code
+            code={reactViteConfig}
             lang="ts"
             themes={codeThemes}
             defaultColor={false}
@@ -102,6 +254,20 @@ const svelteModel = [
             themes={codeThemes}
             defaultColor={false}
           />
+          <p class="code-label">Counter.vue</p>
+          <Code
+            code={vueComponent}
+            lang="vue"
+            themes={codeThemes}
+            defaultColor={false}
+          />
+          <p class="code-label">use-model.ts</p>
+          <Code
+            code={vueUseModel}
+            lang="ts"
+            themes={codeThemes}
+            defaultColor={false}
+          />
         </section>
 
         <section class="card">
@@ -118,12 +284,22 @@ const svelteModel = [
             themes={codeThemes}
             defaultColor={false}
           />
+          <p class="code-label">Counter.svelte</p>
+          <Code
+            code={svelteComponent}
+            lang="svelte"
+            themes={codeThemes}
+            defaultColor={false}
+          />
+          <p class="code-label">signals.svelte.ts</p>
+          <Code
+            code={svelteSignals}
+            lang="ts"
+            themes={codeThemes}
+            defaultColor={false}
+          />
         </section>
       </div>
-
-      <p class="foot">
-        ＋1 で数値と倍の値が同時に更新され、更新のたびにコンソールへ値を出力します。
-      </p>
     </main>
   </body>
 </html>
@@ -148,6 +324,7 @@ const svelteModel = [
     --glow-b: rgba(8, 34, 52, 0.38);
     --font: "Inter", "Hiragino Sans", "Hiragino Kaku Gothic ProN", system-ui, -apple-system, sans-serif;
     --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --head-bg: rgba(4, 9, 15, 0.72);
   }
 
   @media (prefers-color-scheme: light) {
@@ -168,6 +345,7 @@ const svelteModel = [
       --badge-bg: rgba(16, 50, 70, 0.04);
       --glow-a: rgba(140, 195, 225, 0.34);
       --glow-b: rgba(150, 200, 228, 0.26);
+      --head-bg: rgba(238, 243, 246, 0.78);
     }
   }
 
@@ -189,15 +367,73 @@ const svelteModel = [
   .wrap {
     max-width: 1440px;
     margin: 0 auto;
-    padding: 64px 32px 96px;
+    padding: 52px 32px 96px;
   }
 
-  .eyebrow {
-    margin: 0 0 12px;
-    font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: 0.22em;
+  .site-head {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid var(--line);
+    background: var(--head-bg);
+    backdrop-filter: blur(14px);
+  }
+
+  .site-head__inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 32px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+
+  .brand__mark {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.12);
+  }
+
+  .icon-link {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .icon-link svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .icon-link:hover {
     color: var(--accent);
+    border-color: rgba(var(--accent-rgb), 0.4);
+    background: rgba(var(--accent-rgb), 0.06);
+  }
+
+  .hero {
+    text-align: center;
   }
 
   .hero h1 {
@@ -208,11 +444,16 @@ const svelteModel = [
     font-weight: 650;
   }
 
+  .hero h1 .line {
+    display: block;
+  }
+
   .lead {
-    margin: 16px 0 0;
-    max-width: 58ch;
+    margin: 16px auto 0;
+    max-width: 56ch;
     color: var(--muted);
     font-size: 13.5px;
+    text-wrap: balance;
   }
 
   .grid {
@@ -220,6 +461,7 @@ const svelteModel = [
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 22px;
     margin-top: 44px;
+    align-items: start;
   }
 
   .card {
@@ -271,35 +513,32 @@ const svelteModel = [
     white-space: nowrap;
   }
 
-  .counter {
+  .card astro-island {
+    display: block;
+    margin-top: 14px;
+    padding: 14px 15px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--inset);
+  }
+
+  .card astro-island > div {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: 14px;
     flex-wrap: wrap;
-    margin-top: 14px;
   }
 
-  .counter__value {
-    font-size: 44px;
+  .card astro-island output {
+    font-size: 32px;
     font-weight: 650;
-    line-height: 1;
-    letter-spacing: -0.04em;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 
-  .counter__doubled {
-    margin: 0;
-    color: var(--muted);
-    font-size: 12.5px;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .counter__doubled strong {
-    color: var(--ink);
-    font-weight: 650;
-  }
-
-  .counter__btn {
+  .card astro-island button {
     margin-left: auto;
     appearance: none;
     border: 0;
@@ -314,18 +553,15 @@ const svelteModel = [
     cursor: pointer;
   }
 
-  .counter__btn:active {
+  .card astro-island button:active {
     transform: translateY(1px);
   }
 
   .code-label {
     margin: 18px 0 0;
-    padding-top: 14px;
-    border-top: 1px dashed var(--line);
-    font-size: 9.5px;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    padding: 0;
+    font: 600 10.5px/1.4 var(--mono);
+    letter-spacing: 0;
     color: var(--dim);
   }
 
@@ -335,7 +571,8 @@ const svelteModel = [
     border: 1px solid var(--line);
     border-radius: 10px;
     background: var(--inset) !important;
-    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
     font: 500 11px/1.7 var(--mono);
     color: var(--shiki-light);
   }
@@ -356,19 +593,17 @@ const svelteModel = [
     color: inherit;
   }
 
-  .foot {
-    margin-top: 28px;
-    color: var(--muted);
-    font-size: 12px;
-  }
-
   @media (max-width: 1080px) {
     .grid {
       grid-template-columns: 1fr;
     }
 
     .wrap {
-      padding: 48px 20px 72px;
+      padding: 40px 20px 72px;
+    }
+
+    .site-head__inner {
+      padding: 0 20px;
     }
   }
 
@@ -377,8 +612,8 @@ const svelteModel = [
       font-size: 32px;
     }
 
-    .hero h1 br {
-      display: none;
+    .hero h1 .line {
+      display: inline;
     }
 
     .card .astro-code {
@@ -386,8 +621,8 @@ const svelteModel = [
       padding: 10px 12px;
     }
 
-    .counter__value {
-      font-size: 40px;
+    .card astro-island output {
+      font-size: 26px;
     }
   }
 </style>

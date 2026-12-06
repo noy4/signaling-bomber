@@ -5,16 +5,11 @@ export default function Counter() {
   const model = useModel(() => new CounterModel())
 
   return (
-    <div className="counter">
-      <output className="counter__value" aria-live="polite">
-        {model.count.value}
+    <div>
+      <output>
+        {model.count.value} × 2 = {model.doubled.value}
       </output>
-      <p className="counter__doubled">
-        ×2 = <strong>{model.doubled.value}</strong>
-      </p>
-      <button className="counter__btn" type="button" onClick={model.increment}>
-        ＋1
-      </button>
+      <button onClick={model.increment}>+1</button>
     </div>
   )
 }
