@@ -2,10 +2,12 @@
 
 # Signaling Bomber Contract
 
-The same model pattern, across different frameworks.
+A contract for state models — same shape across frameworks (React, Vue, Svelte).
 
-Each framework defines the same model: a value, a derived value, an updater,
-and `subscribe()`, which starts an effect and returns its cleanup. The component
+[Website](https://noy4.github.io/signaling-bomber/)
+
+Each framework defines it the same way: a value, a derived value, an updater,
+and `subscribe()`, which starts effects and returns their cleanup. The component
 calls it from its own lifecycle (`useEffect`, `onMounted`, `onMount`) and only
 renders the model.
 

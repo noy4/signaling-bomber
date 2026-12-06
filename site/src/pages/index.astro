@@ -13,7 +13,7 @@ import IconBomb from '../assets/logos/bomber.svg'
 const base = import.meta.env.BASE_URL
 const canonical = new URL(base, Astro.site)
 const ogImage = new URL(`${base}og.png`, Astro.site)
-const description = 'The same model pattern, across different frameworks.'
+const description = 'A contract for state models — same shape across frameworks (React, Vue, Svelte).'
 const codeThemes = { light: 'github-light', dark: 'github-dark' } as const
 
 const reactModel = `import { computed, effect, signal } from '@preact/signals-react'
@@ -201,7 +201,7 @@ export function effect(fn: () => void) {
           <span class="brand__logo" aria-hidden="true"><IconBomb /></span>
           <span class="brand__name">Signaling Bomber</span>
         </a>
-        <a class="icon-link" href="#" aria-label="GitHub">
+        <a class="icon-link" href="https://github.com/noy4/signaling-bomber" target="_blank" rel="noreferrer" aria-label="GitHub">
           <IconGithub />
         </a>
       </div>
@@ -212,7 +212,7 @@ export function effect(fn: () => void) {
         <span class="hero__logo" aria-hidden="true"><IconBomb /></span>
         <h1>Signaling Bomber <span class="line">Contract</span></h1>
         <p class="lead">
-          The same model pattern, across different frameworks.
+          A contract for state models — same shape across frameworks (React, Vue, Svelte).
         </p>
       </header>
 
@@ -339,7 +339,7 @@ export function effect(fn: () => void) {
     <footer class="site-foot">
       <div class="site-foot__inner">
         <p>Signaling Bomber <span class="site-foot__sep">·</span> Contract</p>
-        <a class="icon-link" href="#" aria-label="GitHub">
+        <a class="icon-link" href="https://github.com/noy4/signaling-bomber" target="_blank" rel="noreferrer" aria-label="GitHub">
           <IconGithub />
         </a>
       </div>
@@ -537,7 +537,7 @@ export function effect(fn: () => void) {
 
   .lead {
     margin: 16px auto 0;
-    max-width: 56ch;
+    max-width: 66ch;
     color: var(--muted);
     font-size: 13.5px;
     text-wrap: balance;
