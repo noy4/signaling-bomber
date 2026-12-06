@@ -2,6 +2,51 @@
 import ReactCounter from '../components/react/Counter'
 import VueCounter from '../components/vue/Counter.vue'
 import SvelteCounter from '../components/svelte/Counter.svelte'
+import IconReact from '~icons/simple-icons/react'
+import IconVue from '~icons/simple-icons/vuedotjs'
+import IconSvelte from '~icons/simple-icons/svelte'
+
+const reactModel = [
+  'class CounterModel {',
+  '  count = signal(0)',
+  '  doubled = computed(() => this.count.value * 2)',
+  '  increment = () => { this.count.value++ }',
+  '',
+  '  subscribe() {',
+  '    return effect(() => {',
+  '      document.title = `Count: ${this.count.value}`',
+  '    })',
+  '  }',
+  '}'
+].join('\n')
+
+const vueModel = [
+  'class CounterModel {',
+  '  count = ref(0)',
+  '  doubled = computed(() => this.count.value * 2)',
+  '  increment = () => { this.count.value++ }',
+  '',
+  '  subscribe() {',
+  '    return watchEffect(() => {',
+  '      document.title = `Count: ${this.count.value}`',
+  '    })',
+  '  }',
+  '}'
+].join('\n')
+
+const svelteModel = [
+  'class CounterModel {',
+  '  count = signal(0)',
+  '  doubled = computed(() => this.count.value * 2)',
+  '  increment = () => { this.count.value++ }',
+  '',
+  '  subscribe() {',
+  '    return effect(() => {',
+  '      document.title = `Count: ${this.count.value}`',
+  '    })',
+  '  }',
+  '}'
+].join('\n')
 ---
 
 <html lang="ja">
@@ -14,53 +59,52 @@ import SvelteCounter from '../components/svelte/Counter.svelte'
     <title>Counters | Signaling Bomber</title>
   </head>
   <body>
-    <main class="page">
-      <header class="head">
+    <main class="wrap">
+      <header class="hero">
         <p class="eyebrow">SIGNALING BOMBER</p>
-        <h1>同じカウンターを、3つのフレームワークで。</h1>
+        <h1>同じカウンターを、<br />3つのフレームワークで。</h1>
         <p class="lead">
-          状態・派生・変更を1つのモデルに閉じ、ホストだけを差し替える。React・Vue・Svelte
-          を、同じモデルの形で並べています。
+          状態・派生・変更を1つのモデルに閉じ、ホストだけを差し替える。左から React・Vue・Svelte、同じ形のモデルで動かしています。
         </p>
       </header>
 
-      <section class="counter-card">
-        <div class="card-head">
-          <h2>React</h2>
-          <span class="meta">@preact/signals-react</span>
-        </div>
-        <ReactCounter client:load />
-        <p class="note">
-          ＋1
-          で、数値と倍の値が同時に更新されます。タブのタイトルもカウントに追従します。
-        </p>
-      </section>
+      <div class="grid">
+        <section class="card">
+          <div class="card-head">
+            <span class="badge" aria-hidden="true"><IconReact /></span>
+            <h2>React</h2>
+            <span class="meta">@preact/signals-react</span>
+          </div>
+          <ReactCounter client:load />
+          <p class="code-label">counter-model.ts</p>
+          <pre><code>{reactModel}</code></pre>
+        </section>
 
-      <section class="counter-card">
-        <div class="card-head">
-          <h2>Vue</h2>
-          <span class="meta">vue</span>
-        </div>
-        <VueCounter client:load />
-        <p class="note">
-          ref と watchEffect で、React と同じ形のモデルを書いています。購読はマウント時に開始します。
-        </p>
-      </section>
+        <section class="card">
+          <div class="card-head">
+            <span class="badge" aria-hidden="true"><IconVue /></span>
+            <h2>Vue</h2>
+            <span class="meta">vue 3</span>
+          </div>
+          <VueCounter client:load />
+          <p class="code-label">counter-model.ts</p>
+          <pre><code>{vueModel}</code></pre>
+        </section>
 
-      <section class="counter-card">
-        <div class="card-head">
-          <h2>Svelte</h2>
-          <span class="meta">svelte 5 · runes</span>
-        </div>
-        <SvelteCounter client:load />
-        <p class="note">
-          runes を薄いクラスで包み、React・Vue と同じ <code>signal</code> /
-          <code>computed</code> / <code>effect</code> の形にしています。
-        </p>
-      </section>
+        <section class="card">
+          <div class="card-head">
+            <span class="badge" aria-hidden="true"><IconSvelte /></span>
+            <h2>Svelte</h2>
+            <span class="meta">svelte 5 · runes</span>
+          </div>
+          <SvelteCounter client:load />
+          <p class="code-label">counter-model.ts</p>
+          <pre><code>{svelteModel}</code></pre>
+        </section>
+      </div>
 
       <p class="foot">
-        タブのタイトルは、最後に操作したカウンターの値になります。
+        ＋1 で数値と倍の値が同時に更新されます。タブのタイトルは、最後に操作したカウンターの値になります。
       </p>
     </main>
   </body>
@@ -68,25 +112,42 @@ import SvelteCounter from '../components/svelte/Counter.svelte'
 
 <style is:global>
   :root {
-    color-scheme: light dark;
-    --bg: #f4f7f8;
-    --ink: #0f2029;
-    --muted: #56707d;
-    --line: rgba(16, 50, 70, 0.14);
-    --card: #ffffff;
-    --accent: #0a6b7b;
-    --accent-ink: #ffffff;
+    color-scheme: dark;
+    --page: #04090f;
+    --paper: #0a1824;
+    --ink: #eef6fa;
+    --muted: #9db4c0;
+    --dim: #75909d;
+    --line: rgba(160, 200, 220, 0.16);
+    --line-strong: rgba(170, 210, 230, 0.3);
+    --accent: #7fe0ec;
+    --accent-rgb: 127, 224, 236;
+    --accent-ink: #04353d;
+    --code: #bdf0f7;
+    --inset: rgba(0, 0, 0, 0.22);
+    --glow-a: rgba(18, 62, 92, 0.34);
+    --glow-b: rgba(8, 34, 52, 0.38);
+    --font: "Inter", "Hiragino Sans", "Hiragino Kaku Gothic ProN", system-ui, -apple-system, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   }
 
-  @media (prefers-color-scheme: dark) {
+  @media (prefers-color-scheme: light) {
     :root {
-      --bg: #04090f;
-      --ink: #eef6fa;
-      --muted: #9db4c0;
-      --line: rgba(160, 200, 220, 0.16);
-      --card: #0a1824;
-      --accent: #7fe0ec;
-      --accent-ink: #04353d;
+      color-scheme: light;
+      --page: #eef3f6;
+      --paper: #ffffff;
+      --ink: #10222c;
+      --muted: #4e6572;
+      --dim: #6d818d;
+      --line: rgba(16, 50, 70, 0.14);
+      --line-strong: rgba(16, 50, 70, 0.26);
+      --accent: #0a6b7b;
+      --accent-rgb: 10, 118, 133;
+      --accent-ink: #ffffff;
+      --code: #0a5f6b;
+      --inset: rgba(16, 50, 70, 0.04);
+      --glow-a: rgba(140, 195, 225, 0.34);
+      --glow-b: rgba(150, 200, 228, 0.26);
     }
   }
 
@@ -96,83 +157,110 @@ import SvelteCounter from '../components/svelte/Counter.svelte'
 
   body {
     margin: 0;
-    background: var(--bg);
+    background:
+      radial-gradient(1100px 620px at 82% -10%, var(--glow-a), transparent 62%),
+      radial-gradient(900px 700px at 0% 40%, var(--glow-b), transparent 60%),
+      var(--page);
     color: var(--ink);
-    font:
-      15px/1.7 'Inter',
-      'Hiragino Sans',
-      system-ui,
-      -apple-system,
-      sans-serif;
+    font: 14px/1.72 var(--font);
     -webkit-font-smoothing: antialiased;
   }
 
-  .page {
-    max-width: 880px;
+  .wrap {
+    max-width: 1440px;
     margin: 0 auto;
-    padding: 72px 24px 96px;
+    padding: 64px 32px 96px;
   }
 
   .eyebrow {
-    margin: 0 0 10px;
-    font-size: 11px;
+    margin: 0 0 12px;
+    font-size: 10.5px;
     font-weight: 800;
     letter-spacing: 0.22em;
     color: var(--accent);
   }
 
-  h1 {
+  .hero h1 {
     margin: 0;
-    font-size: clamp(26px, 4.4vw, 40px);
-    line-height: 1.15;
-    letter-spacing: -0.03em;
+    font-size: clamp(32px, 4.4vw, 58px);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    font-weight: 650;
   }
 
   .lead {
-    margin: 14px 0 0;
-    max-width: 54ch;
+    margin: 16px 0 0;
+    max-width: 58ch;
     color: var(--muted);
+    font-size: 13.5px;
   }
 
-  .counter-card {
-    margin-top: 40px;
-    padding: 22px 24px 20px;
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 44px;
+  }
+
+  .card {
+    position: relative;
     border: 1px solid var(--line);
-    border-radius: 16px;
-    background: var(--card);
+    border-radius: 14px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0) 42%),
+      var(--paper);
+    padding: 16px 18px 18px;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 30px -22px rgba(0, 0, 0, 0.9);
+    min-width: 0;
   }
 
   .card-head {
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .badge {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: rgba(var(--accent-rgb), 0.1);
+    border: 1px solid rgba(var(--accent-rgb), 0.22);
+    color: var(--accent);
+  }
+
+  .badge svg {
+    width: 14px;
+    height: 14px;
   }
 
   .card-head h2 {
     margin: 0;
-    font-size: 16px;
+    font-size: 14.5px;
+    font-weight: 650;
+    letter-spacing: -0.005em;
   }
 
   .meta {
-    font:
-      500 11.5px/1.4 ui-monospace,
-      SFMono-Regular,
-      Menlo,
-      monospace;
-    color: var(--muted);
+    margin-left: auto;
+    font: 500 10.5px/1.4 var(--mono);
+    color: var(--dim);
+    white-space: nowrap;
   }
 
   .counter {
     display: flex;
-    align-items: center;
-    gap: 24px;
+    align-items: baseline;
+    gap: 14px;
     flex-wrap: wrap;
-    margin-top: 16px;
+    margin-top: 14px;
   }
 
   .counter__value {
-    font-size: 56px;
+    font-size: 44px;
     font-weight: 650;
     line-height: 1;
     letter-spacing: -0.04em;
@@ -182,6 +270,7 @@ import SvelteCounter from '../components/svelte/Counter.svelte'
   .counter__doubled {
     margin: 0;
     color: var(--muted);
+    font-size: 12.5px;
     font-variant-numeric: tabular-nums;
   }
 
@@ -195,11 +284,11 @@ import SvelteCounter from '../components/svelte/Counter.svelte'
     appearance: none;
     border: 0;
     border-radius: 999px;
-    padding: 11px 22px;
+    padding: 9px 18px;
     background: var(--accent);
     color: var(--accent-ink);
     font-family: inherit;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 650;
     line-height: 1;
     cursor: pointer;
@@ -209,31 +298,65 @@ import SvelteCounter from '../components/svelte/Counter.svelte'
     transform: translateY(1px);
   }
 
-  .note {
+  .code-label {
     margin: 18px 0 0;
     padding-top: 14px;
     border-top: 1px dashed var(--line);
-    color: var(--muted);
-    font-size: 12.5px;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+
+  .card pre {
+    margin: 8px 0 0;
+    padding: 12px 13px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--inset);
+    overflow-x: auto;
+    font: 500 11px/1.7 var(--mono);
+    color: var(--code);
+  }
+
+  .card pre code {
+    font: inherit;
+    color: inherit;
   }
 
   .foot {
     margin-top: 28px;
     color: var(--muted);
-    font-size: 12.5px;
+    font-size: 12px;
+  }
+
+  @media (max-width: 1080px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+
+    .wrap {
+      padding: 48px 20px 72px;
+    }
   }
 
   @media (max-width: 560px) {
-    .page {
-      padding: 48px 16px 72px;
+    .hero h1 {
+      font-size: 32px;
+    }
+
+    .hero h1 br {
+      display: none;
+    }
+
+    .card pre {
+      font-size: 9px;
+      padding: 10px 12px;
     }
 
     .counter__value {
-      font-size: 48px;
-    }
-
-    .counter__btn {
-      margin-left: 0;
+      font-size: 40px;
     }
   }
 </style>

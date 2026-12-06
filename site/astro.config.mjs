@@ -4,6 +4,7 @@ import react from '@astrojs/react'
 import vue from '@astrojs/vue'
 import svelte from '@astrojs/svelte'
 import babel from '@rolldown/plugin-babel'
+import Icons from 'unplugin-icons/vite'
 
 // https://astro.build/config
 export default defineConfig({
@@ -11,7 +12,8 @@ export default defineConfig({
   vite: {
     plugins: [
       reactSignals(),
-      refreshGlobalsForSsr()
+      refreshGlobalsForSsr(),
+      Icons({ compiler: 'astro' })
     ]
   }
 })
