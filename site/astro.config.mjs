@@ -8,6 +8,8 @@ import Icons from 'unplugin-icons/vite'
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://noy4.github.io',
+  base: '/signaling-bomber/',
   integrations: [react(), vue(), svelte()],
   vite: {
     plugins: [

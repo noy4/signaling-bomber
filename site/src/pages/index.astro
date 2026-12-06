@@ -10,6 +10,7 @@ import IconSvelte from '~icons/logos/svelte-icon'
 import IconGithub from '~icons/simple-icons/github'
 import IconBomb from '../assets/logos/bomber.svg'
 
+const base = import.meta.env.BASE_URL
 const codeThemes = { light: 'github-light', dark: 'github-dark' } as const
 
 const reactModel = `import { computed, effect, signal } from '@preact/signals-react'
@@ -177,7 +178,7 @@ export function effect(fn: () => void) {
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <title>Counters | Signaling Bomber</title>
@@ -185,7 +186,7 @@ export function effect(fn: () => void) {
   <body>
     <header class="site-head">
       <div class="site-head__inner">
-        <a class="brand" href="/">
+        <a class="brand" href={base}>
           <span class="brand__logo" aria-hidden="true"><IconBomb /></span>
           <span class="brand__name">Signaling Bomber</span>
         </a>
