@@ -6,10 +6,7 @@ A contract for state models — same shape across frameworks (React, Vue, Svelte
 
 [Website](https://noy4.github.io/signaling-bomber/)
 
-Each framework defines it the same way: a value, a derived value, an updater,
-and `subscribe()`, which starts effects and returns their cleanup. The component
-calls it from its own lifecycle (`useEffect`, `onMounted`, `onMount`) and only
-renders the model.
+A model has values, derived values, updaters, and `subscribe()`, which starts effects and returns their cleanup. The component calls `subscribe()` from its own lifecycle (`useEffect`, `onMounted`, `onMount`) and only renders the model.
 
 ## <img src="https://api.iconify.design/logos/react.svg?height=20" alt="" height="20"> React
 
