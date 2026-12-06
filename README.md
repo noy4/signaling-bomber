@@ -229,3 +229,7 @@ export function effect(fn: () => void) {
 
 - [Preact > Signals for React](https://github.com/preactjs/signals/blob/main/packages/react/README.md)
 - [Svelte > Store contract](https://svelte.dev/docs/svelte/stores#Store-contract)
+
+## License
+
+MIT
