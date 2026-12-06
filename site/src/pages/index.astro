@@ -1,6 +1,7 @@
 ---
 import ReactCounter from '../components/react/Counter'
 import VueCounter from '../components/vue/Counter.vue'
+import SvelteCounter from '../components/svelte/Counter.svelte'
 ---
 
 <html lang="ja">
@@ -18,8 +19,8 @@ import VueCounter from '../components/vue/Counter.vue'
         <p class="eyebrow">SIGNALING BOMBER</p>
         <h1>同じカウンターを、3つのフレームワークで。</h1>
         <p class="lead">
-          状態・派生・変更を1つのモデルに閉じ、ホストだけを差し替える。React と
-          Vue を、同じモデルの形で並べています。
+          状態・派生・変更を1つのモデルに閉じ、ホストだけを差し替える。React・Vue・Svelte
+          を、同じモデルの形で並べています。
         </p>
       </header>
 
@@ -46,8 +47,20 @@ import VueCounter from '../components/vue/Counter.vue'
         </p>
       </section>
 
+      <section class="counter-card">
+        <div class="card-head">
+          <h2>Svelte</h2>
+          <span class="meta">svelte 5 · runes</span>
+        </div>
+        <SvelteCounter client:load />
+        <p class="note">
+          runes を薄いクラスで包み、React・Vue と同じ <code>signal</code> /
+          <code>computed</code> / <code>effect</code> の形にしています。
+        </p>
+      </section>
+
       <p class="foot">
-        Svelte はこのページに追加していきます。タブのタイトルは、最後に操作したカウンターの値になります。
+        タブのタイトルは、最後に操作したカウンターの値になります。
       </p>
     </main>
   </body>

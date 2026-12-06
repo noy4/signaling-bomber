@@ -2,22 +2,26 @@
 import { defineConfig } from 'astro/config'
 import react from '@astrojs/react'
 import vue from '@astrojs/vue'
+import svelte from '@astrojs/svelte'
 import babel from '@rolldown/plugin-babel'
 
 // https://astro.build/config
 export default defineConfig({
-  integrations: [react(), vue()],
+  integrations: [react(), vue(), svelte()],
   vite: {
     plugins: [
       reactSignals(),
-      refreshGlobalsForSsr(),
+      refreshGlobalsForSsr()
     ]
   }
 })
 
+// Makes a component re-render when a .value it read changes, without calling
+// useSignals() by hand. Vite 8 runs on Rolldown, so the Babel step comes from
+// @rolldown/plugin-babel rather than vite-plugin-babel.
 function reactSignals() {
   return babel({
-    plugins: ['module:@preact/signals-react-transform'],
+    plugins: ['module:@preact/signals-react-transform']
   })
 }
 
