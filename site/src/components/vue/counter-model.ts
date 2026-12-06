@@ -7,7 +7,7 @@ export class CounterModel {
 
   subscribe() {
     return watchEffect(() => {
-      document.title = `Count: ${this.count.value}`
+      console.log('Count:', this.count.value)
     })
   }
 }
