@@ -1,5 +1,6 @@
 ---
-import Counter from '../components/Counter'
+import ReactCounter from '../components/react/Counter'
+import VueCounter from '../components/vue/Counter.vue'
 ---
 
 <html lang="ja">
@@ -17,8 +18,8 @@ import Counter from '../components/Counter'
         <p class="eyebrow">SIGNALING BOMBER</p>
         <h1>同じカウンターを、3つのフレームワークで。</h1>
         <p class="lead">
-          状態・派生・変更を1つのモデルに閉じ、ホストだけを差し替える。まずは
-          React から。
+          状態・派生・変更を1つのモデルに閉じ、ホストだけを差し替える。React と
+          Vue を、同じモデルの形で並べています。
         </p>
       </header>
 
@@ -27,14 +28,27 @@ import Counter from '../components/Counter'
           <h2>React</h2>
           <span class="meta">@preact/signals-react</span>
         </div>
-        <Counter client:load />
+        <ReactCounter client:load />
         <p class="note">
           ＋1
           で、数値と倍の値が同時に更新されます。タブのタイトルもカウントに追従します。
         </p>
       </section>
 
-      <p class="foot">Vue・Svelte はこのページに追加していきます。</p>
+      <section class="counter-card">
+        <div class="card-head">
+          <h2>Vue</h2>
+          <span class="meta">vue</span>
+        </div>
+        <VueCounter client:load />
+        <p class="note">
+          ref と watchEffect で、React と同じ形のモデルを書いています。購読はマウント時に開始します。
+        </p>
+      </section>
+
+      <p class="foot">
+        Svelte はこのページに追加していきます。タブのタイトルは、最後に操作したカウンターの値になります。
+      </p>
     </main>
   </body>
 </html>
