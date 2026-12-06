@@ -8,6 +8,7 @@ import IconVue from '~icons/logos/vue'
 import IconPreact from '~icons/logos/preact'
 import IconSvelte from '~icons/logos/svelte-icon'
 import IconGithub from '~icons/simple-icons/github'
+import IconBomb from '../assets/logos/bomber.svg'
 
 const codeThemes = { light: 'github-light', dark: 'github-dark' } as const
 
@@ -177,7 +178,6 @@ export function effect(fn: () => void) {
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <title>Counters | Signaling Bomber</title>
@@ -186,7 +186,7 @@ export function effect(fn: () => void) {
     <header class="site-head">
       <div class="site-head__inner">
         <a class="brand" href="/">
-          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__logo" aria-hidden="true"><IconBomb /></span>
           <span class="brand__name">Signaling Bomber</span>
         </a>
         <a class="icon-link" href="#" aria-label="GitHub">
@@ -197,6 +197,7 @@ export function effect(fn: () => void) {
 
     <main class="wrap">
       <header class="hero">
+        <span class="hero__logo" aria-hidden="true"><IconBomb /></span>
         <h1>Signaling Bomber <span class="line">Contract</span></h1>
         <p class="lead">
           The same model pattern, across different frameworks.
@@ -456,12 +457,17 @@ export function effect(fn: () => void) {
     letter-spacing: -0.01em;
   }
 
-  .brand__mark {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.12);
+  .brand__logo {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand__logo svg {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 
   .icon-link {
@@ -489,6 +495,20 @@ export function effect(fn: () => void) {
 
   .hero {
     text-align: center;
+  }
+
+  .hero__logo {
+    display: grid;
+    place-items: center;
+    width: 104px;
+    height: 104px;
+    margin: 0 auto 22px;
+  }
+
+  .hero__logo svg {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 
   .hero h1 {
@@ -732,6 +752,12 @@ export function effect(fn: () => void) {
   }
 
   @media (max-width: 560px) {
+    .hero__logo {
+      width: 84px;
+      height: 84px;
+      margin-bottom: 18px;
+    }
+
     .hero h1 {
       font-size: 32px;
     }
