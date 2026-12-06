@@ -11,7 +11,7 @@ and `subscribe()`, which starts effects and returns their cleanup. The component
 calls it from its own lifecycle (`useEffect`, `onMounted`, `onMount`) and only
 renders the model.
 
-## React
+## <img src="https://api.iconify.design/logos/react.svg?height=20" alt="" height="20"> React
 
 `counter-model.ts`
 
@@ -88,7 +88,7 @@ function reactSignals() {
 }
 ```
 
-## Vue
+## <img src="https://api.iconify.design/logos/vue.svg?height=20" alt="" height="20"> Vue
 
 `counter-model.ts`
 
@@ -154,7 +154,7 @@ export function useModel<T extends object>(create: () => T): T {
 }
 ```
 
-## Svelte
+## <img src="https://api.iconify.design/logos/svelte-icon.svg?height=20" alt="" height="20"> Svelte
 
 `counter-model.ts`
 
